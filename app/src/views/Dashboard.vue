@@ -53,6 +53,7 @@ const tools = [
 
 const usefulLinks = [
   { title: 'Epieos', url: 'https://epieos.com/', desc: 'Email & Google OSINT', category: 'People' },
+  { title: 'UserSearch', url: 'https://usersearch.com/', desc: 'Public/premium', details: 'UserSearch: research usernames, email addresses and phone numbers across public and premium data in one platform. Some username searches need no account; full access requires an account, and premium data is paid.', category: 'People' },
   { title: 'WhatsMyName', url: 'https://whatsmyname.app/', desc: 'Username enumeration', category: 'People' },
   { title: 'PimEyes', url: 'https://pimeyes.com/', desc: 'Facial recognition', category: 'People' },
   { title: 'Truecaller', url: 'https://www.truecaller.com/', desc: 'Phone search', category: 'People' },
@@ -283,6 +284,8 @@ function getFaviconUrl(link) {
             v-for="(link, idx) in groupedLinks[activeCategory]"
             :key="idx"
             :href="link.url"
+            :title="link.details"
+            :aria-label="link.details"
             target="_blank"
             rel="noopener noreferrer"
             class="link-compact"
