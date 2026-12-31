@@ -17,10 +17,10 @@ npx pm2 delete knwldgbox-backend knwldgbox-frontend 2>/dev/null
 
 # 3. Start Backend via npx pm2
 echo "📡 Launching Backend on port $BACKEND_PORT..."
-npx pm2 start /home/altair/miniconda3/envs/knwldgbox/bin/python \
+npx pm2 start uv \
   --name "knwldgbox-backend" \
   --cwd "$(pwd)/backend" \
-  -- -m uvicorn main:app --host 0.0.0.0 --port $BACKEND_PORT
+  -- run uvicorn main:app --host 0.0.0.0 --port $BACKEND_PORT
 
 echo "💻 Launching Frontend on port 5173..."
 npx pm2 start npx --name "knwldgbox-frontend" -- serve -s app/dist -l 5173

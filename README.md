@@ -20,7 +20,7 @@ You only need to install Docker:
 
 ### 💻 For Local Development
 If you prefer to run the app manually without Docker, make sure you have the following installed:
-- **Python 3.10+** (with `venv` support) for the backend.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) for the backend (it installs Python 3.12 if missing).
 - [Node.js](https://nodejs.org/) (v16+ recommended) and `npm` for the frontend.
 - [Git](https://git-scm.com/)
 - **Chromium Browser** (Required for the Local Archives module to generate screenshots and PDFs). On Ubuntu/Debian, install it via: `sudo apt install chromium`
@@ -31,18 +31,14 @@ If you prefer to run the app manually without Docker, make sure you have the fol
 
 ### 1. Backend Setup (Python)
 
-We highly recommend using a virtual environment to keep your Python dependencies isolated.
+The backend is managed with [uv](https://docs.astral.sh/uv/getting-started/installation/) and runs on Python 3.12 (uv downloads it if missing).
 
-1. **Create and activate a new virtual environment (`venv`)**:
-   ```bash
-   python3 -m venv knwldg
-   source knwldg/bin/activate  # On Windows use: knwldg\Scripts\activate
-   ```
+1. **Install uv**: follow the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
 
-2. **Navigate to the backend directory and install dependencies**:
+2. **Navigate to the backend directory and install dependencies** (uv creates `backend/.venv`):
    ```bash
    cd backend
-   pip install -r requirements.txt
+   uv sync
    ```
 
 3. **Configure Environment Variables**:
@@ -81,11 +77,11 @@ Simply run this command from the root of the project:
 ./start.sh
 ```
 
-- The script automatically activates the `knwldg` virtual environment and executes the backend.
+- The script runs the backend with `uv run` in its `backend/.venv` environment.
 - The frontend will start in development mode (`npm run dev`).
 - To stop both servers, simply press `Ctrl+C` in your terminal.
 
-*(Alternatively, you can manually start the backend in one terminal with `uvicorn main:app --reload` and the frontend in another terminal with `npm run dev`).*
+*(Alternatively, you can manually start the backend in one terminal with `cd backend && uv run uvicorn main:app --reload` (or `uv run python launcher.py` for the desktop window) and the frontend in another terminal with `npm run dev`).*
 </details>
 
 <details>

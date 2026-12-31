@@ -1,0 +1,9 @@
+**/.venv
+**/.env
+**/__pycache__
+.git
+app/node_modules
+app/dist
+backend/data
+backend/archives
+knwldg/

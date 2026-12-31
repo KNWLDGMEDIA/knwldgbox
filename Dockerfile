@@ -32,11 +32,17 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /opt/knwldgbox
 
-# Install Python dependencies
-COPY backend/requirements.txt .
-# Playwright needs to install its chromium binary if the system one isn't enough, 
-# but using the system one saves space. We'll install python deps normally.
-RUN pip install --no-cache-dir -r requirements.txt
+# Install Python dependencies with uv, on the image's Python 3.12
+COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /uvx /bin/
+ENV UV_PYTHON_DOWNLOADS=never
+ENV UV_NO_CACHE=1
+# venv outside backend/ so a host backend/.venv copied below cannot replace it
+ENV UV_PROJECT_ENVIRONMENT=/opt/knwldgbox/.venv
+ENV PATH=/opt/knwldgbox/.venv/bin:$PATH
+COPY backend/pyproject.toml backend/uv.lock backend/.python-version ./backend/
+# --locked: fail the build if uv.lock no longer matches pyproject.toml
+RUN cd backend && uv sync --locked --no-dev
+# Install Playwright's own Chromium, as the system one may not be enough
 RUN playwright install chromium
 
 # Copy backend code
