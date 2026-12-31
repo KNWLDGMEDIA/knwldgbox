@@ -1,0 +1,35 @@
+[project]
+name = "knwldgbox-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "dnspython>=2.9.2",
+    "fastapi>=0.170.8",
+    "feedparser>=6.0.14",
+    "geopy>=2.5.0",
+    "geotext>=0.4.0",
+    "ghunt>=2.3.4",
+    "holehe>=1.61",
+    "httpx>=0.27.2",
+    "lxml>=6.2.1",
+    "maigret>=0.6.8",
+    "nodriver>=0.50.99",
+    "pillow>=10.4.0",
+    "playwright>=1.66.1",
+    "python-dotenv>=1.2.5",
+    "python-multipart>=0.0.37",
+    "python-wappalyzer>=0.3.1",
+    "python-whois>=0.9.6",
+    "pywebview>=6.2.1",
+    "requests>=2.34.2",
+    "setuptools<81.0",
+    "sherlock-project>=0.16.2",
+    "telethon>=1.46.0",
+    "tiktok-hashtag-analysis>=2.0.3",
+    "uvicorn[standard]>=0.58.0",
+    "yt-dlp>=2026.12.12",
+]
+
+[tool.uv]
+package = false
